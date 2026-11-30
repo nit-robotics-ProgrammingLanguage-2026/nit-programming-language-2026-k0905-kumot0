@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #include <string.h>
 
@@ -5,19 +6,29 @@ int main(void)
 {
     char str[100];
     int len;
-    int i;
     char temp;
+    char *left;
+    char *right;
 
-    scanf("%s", str);
+    scanf("%99s", str);
     len = strlen(str);
 
-    for (i = 0; i < len / 2; i++)
+    /* 先頭と末尾を指すポインタを設定する */
+    left = str;
+    right = str + len - 1;
+
+    /* ポインタを移動しながら文字を交換する */
+    while (left < right)
     {
-        temp = str[i];
-        str[i] = str[len - 1 - i];
-        str[len - 1 - i] = temp;
+        temp = *left;
+        *left = *right;
+        *right = temp;
+
+        left++;
+        right--;
     }
 
     printf("%s", str);
+
     return 0;
 }
